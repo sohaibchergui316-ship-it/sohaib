@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Download AuresOS — AMD64 ISO</title>
+    <meta name="description" content="Download the AuresOS 1.0 Numidia AMD64 ISO." />
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;600&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap nav">
+        <a class="brand" href="index.html">
+          <img src="assets/logo.svg" alt="" />
+          <span class="brand-name">AuresOS</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Open menu">☰</button>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#packages">Software</a></li>
+          <li><a href="download.html" aria-current="page">Download</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <section class="download-hero wrap">
+      <p class="eyebrow">AuresOS 1.0 · Numidia</p>
+      <h1 class="download-title">Download the AMD64 ISO</h1>
+      <p class="lede" style="color: var(--muted)">
+        64-bit installer for AMD and Intel machines. Write it to a USB stick,
+        boot, and finish in the graphical installer.
+      </p>
+    </section>
+
+    <section class="section" style="padding-top: 0">
+      <div class="wrap download-card">
+        <div>
+          <h2>Desktop image</h2>
+          <p>
+            Recommended for laptops and workstations. Includes KDE Plasma and
+            the student / developer / security package set.
+          </p>
+          <a class="btn btn-olive" href="https://drive.google.com/file/d/1iwnYnCapFCP_I1RzPsqSzYVkhU11pOKN/view?usp=sharing">Download AMD64 ISO</a>
+          <p style="margin-top: 18px; color: var(--muted); font-size: 0.92rem">
+            After downloading, verify the checksum. This site currently ships a
+            small placeholder file so the button works while the real image is
+            prepared.
+          </p>
+        </div>
+        <div class="meta">
+          <span><b>Edition</b> v0.9</span>
+          <span><b>Arch</b> amd64</span>
+          <span><b>Desktop</b> KDE Plasma</span>
+          <span><b>Base</b> Ubuntu</span>
+          <span><b>SHA256</b> pending</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0">
+      <div class="wrap split">
+        <article class="card">
+          <h3>Write to USB</h3>
+          <p>Use Balena Etcher, Rufus, or <code>dd</code>. Disable Secure Boot only if your machine needs it.</p>
+        </article>
+        <article class="card">
+          <h3>Hardware</h3>
+          <p>64-bit CPU, 8 GB RAM recommended, 32 GB storage, internet optional after first boot.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/logo-light.svg" alt="" />
+            <strong>AuresOS</strong>
+          </div>
+          <p>Ubuntu-based · KDE Plasma</p>
+        </div>
+        <p class="credit">Made by Sohaib Chergui</p>
+      </div>
+    </footer>
+    <script src="js/main.js"></script>
+  </body>
+</html>

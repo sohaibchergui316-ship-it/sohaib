@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unix-like Mini Shell in C — Sohaib Chergui</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#0b1120;--panel:#111a2e;--panel2:#0d1527;--line:#1f2b45;--tx:#e2e8f0;--mut:#8b9ab5;--em:#34d399;--cy:#22d3ee;--warn:#fbbf24;--term:#070c18;color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f1f5f9;--panel:#fff;--panel2:#f8fafc;--line:#dbe3ee;--tx:#0f172a;--mut:#52617a;--em:#047857;--cy:#0e7490;--warn:#b45309;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#0b1120}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.mono,code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+h2{font-size:1.6rem;margin:0 0 6px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 28px;max-width:62ch}
+.eyebrow{color:var(--em);font:600 .8rem ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}
+.hero{padding:72px 0 40px;background:radial-gradient(ellipse 70% 60% at 50% -10%,rgba(52,211,153,.16),transparent 70%)}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.1;letter-spacing:-.03em;margin:10px 0 16px}
+h1 span{background:linear-gradient(90deg,var(--em),var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.1rem;color:var(--mut);max-width:62ch}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.badge{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 12px;font:.82rem ui-monospace,Menlo,monospace;color:var(--cy)}
+.by{margin-top:22px;color:var(--mut);font-size:.9rem}
+.term{background:var(--term);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);color:#d1fae5}
+.bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#0f1a30;border-bottom:1px solid var(--line);color:#8b9ab5;font:.78rem ui-monospace,Menlo,monospace}
+.dot{width:11px;height:11px;border-radius:50%;background:#ef4444}.dot:nth-child(2){background:#f59e0b}.dot:nth-child(3){background:#22c55e}
+.bar b{margin-left:8px;font-weight:500}
+#out{height:340px;overflow:auto;padding:14px;font:.88rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;cursor:text}
+#out div{white-space:pre-wrap;word-break:break-word}
+.dim{color:#5b6b88}.err{color:#fca5a5}.pr{color:var(--em)}.dir{color:#67e8f9}
+.line{display:flex;gap:8px;align-items:center}
+#in{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#f0fdf4;font:inherit;caret-color:var(--em)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--tx);border-radius:6px;padding:4px 10px;font:.8rem ui-monospace,Menlo,monospace;cursor:pointer}
+.chip:hover{border-color:var(--em);color:var(--em)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{margin:8px 0 6px;font-size:1.05rem}
+.card p{margin:0 0 12px;color:var(--mut);font-size:.93rem}
+.card code{color:var(--cy);font-size:.85em}
+.tag{font:600 .7rem ui-monospace,Menlo,monospace;padding:2px 8px;border-radius:999px;border:1px solid}
+.tag.ok{color:var(--em);border-color:var(--em)}.tag.nx{color:var(--warn);border-color:var(--warn)}
+footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Systems project · C · POSIX</div>
+  <h1><span>Unix-like</span> Mini Shell in C</h1>
+  <p class="lead">A command interpreter built from scratch on raw POSIX system calls. It reads a line, tokenizes it, handles built-ins, and launches programs with <code class="mono">fork()</code>, <code class="mono">execvp()</code> and <code class="mono">waitpid()</code>. It is a small project that makes the process lifecycle tangible.</p>
+  <div class="badges"><span class="badge">C</span><span class="badge">Linux</span><span class="badge">POSIX System Calls</span><span class="badge">Bash</span></div>
+  <div class="by">Built by <b>Sohaib Chergui</b> · Computer Science student · Systems, low-level C &amp; cybersecurity</div>
+</div></header>
+
+<main class="wrap">
+<section id="demo">
+  <h2>Try the shell</h2>
+  <p class="sub">A browser simulation of the shell’s behaviour. External commands print a trace of the system calls the C code would make.</p>
+  <div class="term" role="application" aria-label="Simulated mini shell terminal">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>minishell — simulated</b></div>
+    <div id="out"></div>
+  </div>
+  <div class="chips" id="chips"></div>
+</section>
+
+<section id="features">
+  <h2>Core features &amp; systems concepts</h2>
+  <p class="sub">What the current code implements, and the next milestones that build on it.</p>
+  <div class="grid">
+    <div class="card"><span class="tag ok">Implemented</span><h3>Process lifecycle &amp; control</h3><p>The parent clones itself with <code>fork()</code>, the child is replaced by the target program via <code>execvp()</code>, and the parent blocks on <code>waitpid()</code> so no zombie is left behind.</p></div>
+    <div class="card"><span class="tag ok">Implemented</span><h3>Built-in command handling</h3><p><code>cd</code> and <code>exit</code> run inside the shell process itself, because a child could never change the parent’s working directory.</p></div>
+    <div class="card"><span class="tag nx">Next milestone</span><h3>I/O redirection &amp; file descriptors</h3><p>Planned: <code>&lt;</code>, <code>&gt;</code>, <code>&gt;&gt;</code> by opening the file in the child and rewiring stdin/stdout with <code>dup2()</code> before <code>execvp()</code>.</p></div>
+    <div class="card"><span class="tag nx">Next milestone</span><h3>Inter-process communication</h3><p>Planned: pipelines with <code>|</code> using <code>pipe()</code>, connecting one child’s stdout to the next child’s stdin.</p></div>
+    <div class="card"><span class="tag nx">Next milestone</span><h3>Signal interruption handling</h3><p>Planned: handle <code>SIGINT</code> (Ctrl+C) so the foreground job is interrupted while the shell itself survives.</p></div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">© Sohaib Chergui · Unix-like Mini Shell in C</div></footer>
+
+<script>
+
+/* ---- Terminal simulation ---- */
+const out=document.getElementById("out");
+const FS={"/home/sohaib":{type:"d"},"/home/sohaib/minishell":{type:"f",c:"minishell: binary file (compiled executable)"},
+"/home/sohaib/Makefile":{type:"f",c:"CC = gcc\nCFLAGS = -Wall -Wextra -g\n\nminishell: mini_shell.c\n\t$(CC) $(CFLAGS) -o minishell mini_shell.c\n"},
+"/home/sohaib/README.md":{type:"f",c:"# Unix-like Mini Shell in C\nfork + execvp + waitpid, with cd/exit built-ins.\nBuild: make   Run: ./minishell\n"},
+"/home/sohaib/src":{type:"d"},"/home/sohaib/src/notes.txt":{type:"f",c:"TODO: redirection (dup2), pipes (pipe), SIGINT handling\n"}};
+let cwd="/home/sohaib",pid=4200,hist=[],hi=0;
+const abs=p=>{const parts=(p.startsWith("/")?p:cwd+"/"+p).split("/"),r=[];parts.forEach(x=>{if(!x||x===".")return;x===".."?r.pop():r.push(x)});return "/"+r.join("/")};
+function print(t,cls){const d=document.createElement("div");if(cls)d.className=cls;d.textContent=t;out.insertBefore(d,line);out.scrollTop=out.scrollHeight}
+const line=document.createElement("div");line.className="line";
+const pr=document.createElement("span");pr.className="pr";
+const inp=document.createElement("input");inp.id="in";inp.autocomplete="off";inp.autocapitalize="off";inp.spellcheck=false;inp.setAttribute("aria-label","shell input");
+line.append(pr,inp);out.appendChild(line);
+const setPrompt=()=>pr.textContent="minishell:"+(cwd==="/home/sohaib"?"~":cwd)+"$";
+const trace=(c)=>print("[parent] fork() → child pid "+(++pid)+" · execvp(\""+c+"\") · waitpid("+pid+") → status 0","dim");
+const CMDS={
+help(){print("Built-ins: cd <dir>, exit, help\nTry also: ls, pwd, cat <file>, whoami, echo, ps, clear")},
+pwd(){trace("pwd");print(cwd)},
+whoami(){trace("whoami");print("sohaib")},
+echo(a){trace("echo");print(a.slice(1).join(" "))},
+ps(){trace("ps");print("  PID TTY          TIME CMD\n 4100 pts/0    00:00:00 bash\n 4199 pts/0    00:00:00 minishell\n "+(pid)+" pts/0    00:00:00 ps")},
+clear(){[...out.querySelectorAll("div:not(.line)")].forEach(d=>d.remove())},
+ls(a){trace("ls");const p=abs(a[1]||".");if(!FS[p]&&p!=="/")return print("minishell: No such file or directory","err");
+  if(FS[p]&&FS[p].type==="f")return print(a[1]);
+  const pre=p==="/"?"/":p+"/",names=Object.keys(FS).filter(k=>k.startsWith(pre)&&!k.slice(pre.length).includes("/")).map(k=>k.slice(pre.length));
+  names.length?print(names.sort().join("  "),"dir"):print("")},
+cat(a){trace("cat");if(!a[1])return print("minishell: missing file operand","err");const f=FS[abs(a[1])];
+  if(!f)return print("minishell: No such file or directory","err");if(f.type==="d")return print("minishell: Is a directory","err");print(f.c.replace(/\n$/,""))},
+cd(a){if(!a[1])return print('minishell: expected argument to "cd"',"err");const p=abs(a[1]);
+  if(!FS[p]||FS[p].type!=="d")return print("minishell: No such file or directory","err");cwd=p;setPrompt()},
+exit(){print("[shell] exit(0): the process ends. (Simulation: type another command to continue.)","dim")}
+};
+function run(s){
+  print(pr.textContent+" "+s,"");out.lastChild.previousSibling.firstChild;
+  const a=s.trim().split(/\s+/).filter(Boolean);if(!a.length)return;
+  hist.push(s);hi=hist.length;
+  if(CMDS[a[0]])return CMDS[a[0]](a);
+  print("[parent] fork() → child pid "+(++pid)+" · execvp(\""+a[0]+"\") failed","dim");print("minishell: No such file or directory","err");
+}
+inp.addEventListener("keydown",e=>{
+  if(e.key==="Enter"){const v=inp.value;inp.value="";run(v)}
+  else if(e.key==="ArrowUp"&&hi>0){inp.value=hist[--hi];e.preventDefault()}
+  else if(e.key==="ArrowDown"){inp.value=hi<hist.length-1?hist[++hi]:"";hi=Math.min(hi+1,hist.length)}
+  else if(e.key==="c"&&e.ctrlKey){print(pr.textContent+" "+inp.value+"^C","");inp.value=""}
+  else if(e.key==="l"&&e.ctrlKey){e.preventDefault();CMDS.clear()}
+});
+out.addEventListener("click",()=>inp.focus());
+const chips=document.getElementById("chips");
+["help","ls","cat README.md","whoami","cd src","pwd","ls nope","clear"].forEach(c=>{const b=document.createElement("button");b.className="chip";b.textContent=c;b.onclick=()=>{run(c)};chips.appendChild(b)});
+setPrompt();print("Unix-like Mini Shell — type help to begin.","dim");
+</script>
+</body>
+</html>

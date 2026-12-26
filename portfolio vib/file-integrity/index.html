@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a111b">
+  <meta name="description" content="Check file integrity with browser-based SHA-256 fingerprints. Files stay on your device.">
+  <title>File Integrity Checker | Sohaib Chergui</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Back to Sohaib Chergui portfolio">
+        <span class="brand-mark" aria-hidden="true">SC</span>
+        <span><strong>SOHAIB CHERGUI</strong><small>Selected work · 07</small></span>
+      </a>
+      <a class="back-link" href="/#projects">← Portfolio</a>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow"><span></span> BROWSER-ONLY SECURITY TOOL</p>
+        <h1>File Integrity<br><em>Checker.</em></h1>
+        <p class="intro-copy">Create a SHA-256 baseline, then check for changes. Your files are read and hashed in this browser; they are never uploaded.</p>
+      </section>
+
+      <section class="workspace" aria-label="File integrity checker">
+        <div class="workspace-head">
+          <div>
+            <p class="section-label">01 / SELECT FILES</p>
+            <h2>Choose what to verify</h2>
+          </div>
+          <span class="privacy-badge"><span></span> LOCAL ONLY</span>
+        </div>
+
+        <div class="picker-grid">
+          <label class="picker">
+            <span class="picker-icon" aria-hidden="true">＋</span>
+            <span><strong>Choose files</strong><small>Select one or more files</small></span>
+            <input id="file-input" type="file" multiple>
+          </label>
+          <label class="picker">
+            <span class="picker-icon folder-icon" aria-hidden="true">▤</span>
+            <span><strong>Choose a folder</strong><small>Best for detecting removed files</small></span>
+            <input id="folder-input" type="file" webkitdirectory directory multiple>
+          </label>
+        </div>
+
+        <div class="selection-row">
+          <span id="selection-label">No files selected</span>
+          <button id="clear-selection" class="quiet-button" type="button" disabled>Clear selection</button>
+        </div>
+
+        <div class="actions">
+          <button id="baseline-button" class="primary-button" type="button" disabled>Create baseline</button>
+          <button id="verify-button" class="secondary-button" type="button" disabled>Verify files</button>
+          <button id="clear-baseline" class="quiet-button" type="button">Clear saved baseline</button>
+        </div>
+        <p class="helper">Baselines are saved in this browser on this device. Choose the same files or folder again to verify them later.</p>
+        <p id="notice" class="notice" role="status" aria-live="polite"></p>
+
+        <div class="baseline-row">
+          <span class="baseline-mark" aria-hidden="true">↳</span>
+          <span id="baseline-info">No baseline saved yet.</span>
+        </div>
+      </section>
+
+      <section class="results" aria-labelledby="results-title">
+        <div class="results-heading">
+          <div><p class="section-label">02 / RESULTS</p><h2 id="results-title">Verification report</h2></div>
+          <span id="result-status" class="status-badge">READY</span>
+        </div>
+        <div class="stats">
+          <div class="stat"><span>Checked</span><strong id="count-checked">0</strong></div>
+          <div class="stat changed"><span>Modified</span><strong id="count-modified">0</strong></div>
+          <div class="stat added"><span>Added</span><strong id="count-added">0</strong></div>
+          <div class="stat removed"><span>Removed</span><strong id="count-removed">0</strong></div>
+        </div>
+        <div id="findings" class="findings" aria-live="polite">
+          <p class="empty-findings">Choose files and create a baseline to get started.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>SHA-256 · WEB CRYPTO API</span>
+      <span>Files never leave your browser.</span>
+    </footer>
+  </div>
+</body>
+</html>

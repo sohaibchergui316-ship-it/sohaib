@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dual-Layer DDoS Detector — SOHAIB CHERGUI</title>
+<meta name="author" content="SOHAIB CHERGUI">
+<meta name="description" content="A Python DDoS detector with sliding-window analysis, per-source and aggregate detection layers, and a CLI dashboard. Includes an in-browser live simulator.">
+<meta property="og:title" content="Dual-Layer DDoS Detector">
+<meta property="og:description" content="Sliding-window DDoS detection in Python (scapy, click, rich) with a live in-browser simulator.">
+<style>
+:root{--bg:#070b10;--panel:#0d141c;--line:#1b2733;--txt:#cdd9e5;--mut:#7d8fa3;--g:#3ddc97;--c:#4cc9f0;--r:#ff5d5d;--a:#ffb454;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-image:radial-gradient(circle at 20% -10%,#0f2a3a 0,transparent 45%),linear-gradient(var(--bg),var(--bg))}
+a{color:var(--c);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:5;background:#070b10e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font:600 15px var(--mono);color:var(--g)}.logo i{color:var(--mut);font-style:normal}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px}
+nav ul a{color:var(--mut)}nav ul a:hover{color:var(--txt);text-decoration:none}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--txt)}
+.btn.p{background:var(--g);color:#04130c;border-color:var(--g)}.btn:hover{text-decoration:none;filter:brightness(1.12)}
+header.hero{padding:84px 0 56px}
+.eyebrow{font:13px var(--mono);color:var(--g);letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.02em}
+h1 span{color:var(--c)}
+.lead{max-width:640px;color:var(--mut);font-size:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font:12.5px var(--mono);padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--mut);background:var(--panel)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;margin:0 0 8px;letter-spacing:-.01em}h2::before{content:"// ";color:var(--g);font-family:var(--mono)}
+.sub{color:var(--mut);max-width:700px;margin:0 0 28px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--mut);font-size:15px}
+.tag{font:11.5px var(--mono);color:var(--c);display:block;margin-bottom:8px}
+svg.arch{width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+svg text{font:13px var(--mono);fill:var(--txt)}svg .s{fill:var(--mut);font-size:11px}
+svg rect.b{fill:#0a1118;stroke:var(--line);stroke-width:1.5}svg rect.l1{stroke:var(--a)}svg rect.l2{stroke:var(--c)}svg rect.al{stroke:var(--r)}
+svg line{stroke:var(--mut);stroke-width:1.5}
+.dash{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dtop{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font:13px var(--mono)}
+.st{font-weight:700;padding:3px 10px;border-radius:6px}
+.st.NORMAL{background:#12331f;color:var(--g)}.st.SUSPICIOUS{background:#3a2c10;color:var(--a)}.st.ATTACK{background:#3b1414;color:var(--r)}
+.dtop b{color:var(--txt)}.dtop span{color:var(--mut)}
+canvas{display:block;width:100%;height:230px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;padding:14px 18px;border-top:1px solid var(--line)}
+.ctl button{cursor:pointer;background:#0a1118;color:var(--txt);border:1px solid var(--line);padding:8px 14px;border-radius:8px;font:13px var(--mono)}
+.ctl button:hover{border-color:var(--c)}.ctl button.on{border-color:var(--g);color:var(--g)}
+.ctl button[data-m]:not([data-m=none]).on{border-color:var(--r);color:var(--r)}
+#log{height:170px;overflow:auto;padding:12px 18px;border-top:1px solid var(--line);font:12.5px/1.7 var(--mono);background:#080d13}
+#log div{white-space:nowrap}#log .t{color:var(--mut)}#log .k{color:var(--r)}#log .i{color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+pre{margin:0;background:#080d13;border:1px solid var(--line);border-radius:12px;padding:18px;overflow:auto;font:13px/1.7 var(--mono)}
+pre .c{color:#5d7186}pre .k{color:var(--c)}pre .g{color:var(--g)}pre .r{color:var(--r)}pre .y{color:var(--a)}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+ul.l{margin:0;padding-left:20px;color:var(--mut)}ul.l li{margin:6px 0}ul.l b{color:var(--txt)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px}
+@media(max-width:640px){nav ul{display:none}header.hero{padding-top:56px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">sohaib<i>/</i>ddos-detector</a>
+  <ul><li><a href="#overview">Overview</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#demo">Live demo</a></li><li><a href="#usage">Usage</a></li><li><a href="#code">Code</a></li></ul>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="eyebrow">Network security · Python · by SOHAIB CHERGUI</div>
+  <h1>Dual-Layer <span>DDoS Detector</span></h1>
+  <p class="lead">A packet-level detector that watches live traffic through a sliding window, catches both single noisy hosts and distributed floods, and reports through a real-time terminal dashboard.</p>
+  <div class="cta"><a class="btn p" href="#demo">Try the live simulator</a><a class="btn" href="ddos_detector.py" download>Download ddos_detector.py</a></div>
+  <div class="chips"><span class="chip">O(1) per packet</span><span class="chip">scapy</span><span class="chip">click</span><span class="chip">rich</span><span class="chip">pcap replay</span><span class="chip">JSONL alerts</span></div>
+</div></header>
+
+<section id="overview"><div class="wrap">
+  <h2>Overview</h2>
+  <p class="sub">Volumetric attacks come in two shapes: one host hammering a target, or thousands of hosts each sending a little. A single rate limit catches only the first. This detector uses two cooperating layers.</p>
+  <div class="grid">
+    <div class="card"><span class="tag">LAYER 1 · PER SOURCE</span><h3>Noisy-host detection</h3><p>Tracks packets and bare SYNs per source IP over the window. Flags <code>HIGH_RATE_SOURCE</code> and <code>SYN_FLOOD_SOURCE</code> the moment a single address crosses its limit.</p></div>
+    <div class="card"><span class="tag">LAYER 2 · AGGREGATE</span><h3>Distributed-flood detection</h3><p>Watches total packets per second against a hard limit and a learned baseline, then classifies the spike: SYN, UDP, ICMP, or distributed when many sources share the load evenly.</p></div>
+    <div class="card"><span class="tag">ADAPTIVE</span><h3>Baseline that can’t be poisoned</h3><p>An exponential moving average learns normal traffic, but only updates while no attack is active, so a long flood never becomes the new normal.</p></div>
+  </div>
+</div></section>
+
+<section id="architecture"><div class="wrap">
+  <h2>Architecture</h2>
+  <p class="sub">One shared sliding window feeds both layers. Counters are updated as packets enter and leave it, so each packet costs constant time.</p>
+  <svg class="arch" viewBox="0 0 900 250" role="img" aria-label="Pipeline: packet, event, sliding window, two detection layers, alerts">
+    <rect class="b" x="20" y="95" width="120" height="60" rx="8"/><text x="80" y="123" text-anchor="middle">Packet</text><text class="s" x="80" y="141" text-anchor="middle">scapy / pcap</text>
+    <rect class="b" x="190" y="95" width="150" height="60" rx="8"/><text x="265" y="123" text-anchor="middle">Event</text><text class="s" x="265" y="141" text-anchor="middle">ts · src · proto · SYN</text>
+    <rect class="b" x="390" y="85" width="150" height="80" rx="8"/><text x="465" y="118" text-anchor="middle">Sliding window</text><text class="s" x="465" y="137" text-anchor="middle">deque + Counters</text><text class="s" x="465" y="152" text-anchor="middle">evict on arrival</text>
+    <rect class="b l1" x="600" y="28" width="150" height="64" rx="8"/><text x="675" y="56" text-anchor="middle">Layer 1</text><text class="s" x="675" y="74" text-anchor="middle">per-source pps / SYN/s</text>
+    <rect class="b l2" x="600" y="158" width="150" height="64" rx="8"/><text x="675" y="186" text-anchor="middle">Layer 2</text><text class="s" x="675" y="204" text-anchor="middle">total pps + baseline</text>
+    <rect class="b al" x="790" y="95" width="95" height="60" rx="8"/><text x="837" y="123" text-anchor="middle">Alerts</text><text class="s" x="837" y="141" text-anchor="middle">CLI · JSONL</text>
+    <line x1="140" y1="125" x2="190" y2="125"/><line x1="340" y1="125" x2="390" y2="125"/>
+    <line x1="540" y1="110" x2="600" y2="62"/><line x1="540" y1="140" x2="600" y2="188"/>
+    <line x1="750" y1="62" x2="790" y2="110"/><line x1="750" y1="188" x2="790" y2="140"/>
+  </svg>
+</div></section>
+
+<section id="demo"><div class="wrap">
+  <h2>Live simulator</h2>
+  <p class="sub">The same detection logic running in your browser against synthetic traffic. Start an attack and watch which layer reacts. Nothing is sent over the network.</p>
+  <div class="dash" id="dash">
+    <div class="dtop"><span class="st NORMAL" id="status">NORMAL</span><span><b id="pps">0</b> pps</span><span><b id="srcs">0</b> sources</span><span>SYN <b id="synr">0%</b></span><span>baseline <b id="base">learning…</b></span></div>
+    <canvas id="chart"></canvas>
+    <div class="ctl" id="ctl">
+      <button data-m="none" class="on">Normal traffic</button>
+      <button data-m="syn">SYN flood (1 host)</button>
+      <button data-m="udp">UDP flood (3 hosts)</button>
+      <button data-m="dist">Distributed SYN flood (~500 hosts)</button>
+    </div>
+    <div id="log"></div>
+  </div>
+  <p class="note">Thresholds match the CLI defaults: 10 s window, 100 pps per source, 50 SYN/s per source, 1000 pps global, baseline ×4. The simulator runs faster than real time and the baseline needs about one window to warm up. Try the distributed flood: layer 1 stays silent because no single host is loud, while layer 2 catches it.</p>
+</div></section>
+
+<section id="usage"><div class="wrap">
+  <h2>Usage</h2>
+  <p class="sub">Three commands: live capture, pcap replay for tuning thresholds, and a safe simulator.</p>
+  <div class="two">
+<pre><span class="c"># install (Python 3.10+)</span>
+<span class="g">$</span> pip install scapy click rich
+
+<span class="c"># live capture (needs root)</span>
+<span class="g">$</span> sudo python ddos_detector.py sniff -i eth0 \
+    --log alerts.jsonl
+
+<span class="c"># replay a capture to tune thresholds</span>
+<span class="g">$</span> python ddos_detector.py pcap capture.pcap \
+    --per-ip-pps 200 -W 10.0.0.0/8
+
+<span class="c"># no network needed</span>
+<span class="g">$</span> python ddos_detector.py simulate \
+    --scenario distributed
+
+<span class="c"># this page, exported from the same file</span>
+<span class="g">$</span> python ddos_detector.py web --serve</pre>
+<pre><span class="c"># real output, distributed scenario</span>
+<span class="r">16:56:33  VOLUMETRIC_SPIKE   </span>global  <span class="y">190 pps vs baseline 40</span>
+<span class="r">16:56:33  DISTRIBUTED_FLOOD  </span>global  <span class="y">513 sources, busiest only 1%</span>
+<span class="r">16:56:33  SYN_FLOOD          </span>global  <span class="y">79% of packets are bare SYNs</span>
+
+<span class="c"># real output, single-host SYN flood</span>
+<span class="r">16:56:00  SYN_FLOOD_SOURCE   </span>198.51.100.77  <span class="y">50 SYN/s (limit 50)</span>
+<span class="r">16:56:01  HIGH_RATE_SOURCE   </span>198.51.100.77  <span class="y">100 pps (limit 100)</span>
+<span class="r">16:56:01  VOLUMETRIC_SPIKE   </span>global  <span class="y">190 pps vs baseline 40</span></pre>
+  </div>
+</div></section>
+
+<section id="code"><div class="wrap">
+  <h2>Core logic</h2>
+  <p class="sub">The window is a single deque. Per-source, per-protocol and SYN counters are updated on the way in and out, so no packet is ever rescanned.</p>
+<pre><span class="k">def</span> process(self, ev):
+    self._evict(ev.ts)                    <span class="c"># drop packets older than the window</span>
+    self.win.append(ev)
+    self.src[ev.src] += <span class="y">1</span>; self.proto[ev.proto] += <span class="y">1</span>
+    <span class="k">if</span> ev.syn: self.syn_src[ev.src] += <span class="y">1</span>; self.syn_total += <span class="y">1</span>
+
+    <span class="c"># Layer 1: per-source rates</span>
+    <span class="k">if</span> self.src[ev.src] / w > cfg.per_ip_pps:   emit(<span class="g">"HIGH_RATE_SOURCE"</span>, ev.src)
+    <span class="k">if</span> ev.syn <span class="k">and</span> self.syn_src[ev.src] / w > cfg.syn_pps: emit(<span class="g">"SYN_FLOOD_SOURCE"</span>, ev.src)
+
+    <span class="c"># Layer 2: once per second of traffic time</span>
+    <span class="k">if</span> ev.ts - self.last_tick >= <span class="y">1.0</span>: self._tick(ev.ts)
+
+<span class="k">def</span> _tick(self, ts):
+    pps = len(self.win) / cfg.window
+    attack = pps >= cfg.global_pps <span class="k">or</span> (warm <span class="k">and</span> pps > self.baseline * cfg.baseline_mult)
+    <span class="k">if not</span> attack:
+        self.baseline = <span class="y">0.9</span> * self.baseline + <span class="y">0.1</span> * pps   <span class="c"># learn only from clean traffic</span>
+        <span class="k">return</span>
+    <span class="c"># classify: distributed / SYN / UDP / ICMP flood</span></pre>
+</div></section>
+
+<section id="notes"><div class="wrap">
+  <h2>Design notes</h2>
+  <div class="two">
+    <div class="card"><h3>Decisions</h3><ul class="l"><li><b>Detector is I/O-free.</b> It consumes plain events, so it runs on live capture, pcap replay or synthetic traffic unchanged.</li><li><b>Thread-safe.</b> The sniffer thread and dashboard share one lock.</li><li><b>Bounded memory.</b> Cooldown tables are pruned so spoofed-source floods can’t grow them forever.</li></ul></div>
+    <div class="card"><h3>Known limits</h3><ul class="l"><li><b>Detects, doesn’t block.</b> Mitigation is left to the firewall.</li><li><b>Saturated links.</b> A flood that fills the uplink never reaches the sniffer; that needs upstream scrubbing.</li><li><b>Layer 7.</b> HTTP floods and Slowloris need request-level analysis.</li></ul></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© 2026 <b style="color:var(--txt)">SOHAIB CHERGUI</b> · Computer Science, Université Batna 2</div></footer>
+
+<script>
+(function(){
+const C={w:10,perIp:100,syn:50,glob:1000,minPps:100,mult:4,minSrc:50,cool:10};
+const $=s=>document.querySelector(s);
+let tick=0,mode='none',bk=[],base=null,hist=[],cool={},lastAtk=-99,lastSrc=-99,running=true;
+const rnd=n=>1+Math.floor(Math.random()*n);
+function gen(){
+  const b={n:0,syn:0,udp:0,src:new Map(),ss:new Map()};
+  const add=(ip,udp,syn)=>{b.n++;if(udp)b.udp++;if(syn){b.syn++;b.ss.set(ip,(b.ss.get(ip)||0)+1)}b.src.set(ip,(b.src.get(ip)||0)+1)};
+  for(let i=0;i<40;i++)add('192.0.2.'+rnd(25),Math.random()<.2,false);
+  if(mode==='syn')for(let i=0;i<1500;i++)add('198.51.100.77',false,true);
+  if(mode==='udp')for(let i=0;i<1500;i++)add('198.51.100.'+(10+rnd(3)),true,false);
+  if(mode==='dist')for(let i=0;i<1500;i++)add((Math.random()<.5?'203.0.113.':'198.51.100.')+rnd(254),false,true);
+  return b;
+}
+function emit(kind,target,detail){
+  const k=kind+target;if(tick-(cool[k]??-99)<C.cool)return;cool[k]=tick;
+  if(kind.endsWith('_SOURCE'))lastSrc=tick;
+  const d=document.createElement('div');
+  d.innerHTML='<span class="t">T+'+String(tick).padStart(3,'0')+'s</span>  <span class="k">'+kind.padEnd(18,' ').replace(/ /g,'&nbsp;')+'</span> '+target.padEnd(18,' ').replace(/ /g,'&nbsp;')+' <span class="i">'+detail+'</span>';
+  const L=$('#log');L.prepend(d);while(L.children.length>40)L.lastChild.remove();
+}
+function step(){
+  tick++;bk.push(gen());if(bk.length>C.w)bk.shift();
+  let n=0,syn=0,udp=0;const src=new Map(),ss=new Map();
+  for(const b of bk){n+=b.n;syn+=b.syn;udp+=b.udp;
+    b.src.forEach((v,k)=>src.set(k,(src.get(k)||0)+v));b.ss.forEach((v,k)=>ss.set(k,(ss.get(k)||0)+v));}
+  const pps=n/C.w,warm=tick>=C.w;
+  src.forEach((v,k)=>{if(v/C.w>C.perIp)emit('HIGH_RATE_SOURCE',k,Math.round(v/C.w)+' pps (limit '+C.perIp+')')});
+  ss.forEach((v,k)=>{if(v/C.w>C.syn)emit('SYN_FLOOD_SOURCE',k,Math.round(v/C.w)+' SYN/s (limit '+C.syn+')')});
+  const atk=pps>=C.glob||(warm&&base!=null&&pps>=C.minPps&&pps>base*C.mult);
+  if(atk){
+    lastAtk=tick;
+    emit('VOLUMETRIC_SPIKE','global',Math.round(pps)+' pps'+(base?' vs baseline '+Math.round(base):''));
+    let top=0,topIp='';src.forEach((v,k)=>{if(v>top){top=v;topIp=k}});
+    if(src.size>=C.minSrc&&top/n<.2)emit('DISTRIBUTED_FLOOD','global',src.size+' sources, busiest only '+Math.round(top/n*100)+'%');
+    if(syn/n>.6)emit('SYN_FLOOD','global',Math.round(syn/n*100)+'% of packets are bare SYNs');
+    if(udp/n>.7)emit('UDP_FLOOD','global',Math.round(udp/n*100)+'% UDP, top source '+topIp);
+  }else if(warm)base=base==null?pps:.9*base+.1*pps;
+  const s=tick-lastAtk<5?'ATTACK':tick-lastSrc<5?'SUSPICIOUS':'NORMAL';
+  const st=$('#status');st.className='st '+s;st.textContent=s==='ATTACK'?'UNDER ATTACK':s;
+  $('#pps').textContent=Math.round(pps);$('#srcs').textContent=src.size;
+  $('#synr').textContent=Math.round(n?syn/n*100:0)+'%';
+  $('#base').textContent=base==null?'learning…':Math.round(base)+' pps';
+  hist.push({p:pps,b:base,a:s==='ATTACK'});if(hist.length>60)hist.shift();
+  draw();
+}
+const cv=$('#chart'),cx=cv.getContext('2d');
+function draw(){
+  const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
+  if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr}
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+  const ymax=Math.max(1800,...hist.map(h=>h.p))*1.1,pad=28;
+  const X=i=>pad+i*(W-pad-10)/59,Y=v=>H-22-(v/ymax)*(H-40);
+  cx.font='11px ui-monospace,monospace';cx.strokeStyle='#1b2733';cx.fillStyle='#7d8fa3';cx.lineWidth=1;
+  [0,.5,1].forEach(f=>{const y=Y(ymax/1.1*f);cx.beginPath();cx.moveTo(pad,y);cx.lineTo(W-10,y);cx.stroke();cx.fillText(Math.round(ymax/1.1*f),0,y+4)});
+  cx.setLineDash([5,4]);cx.strokeStyle='#ffb454';cx.beginPath();cx.moveTo(pad,Y(C.glob));cx.lineTo(W-10,Y(C.glob));cx.stroke();
+  cx.fillStyle='#ffb454';cx.fillText('global limit '+C.glob,pad+6,Y(C.glob)-6);
+  if(base!=null){cx.strokeStyle='#3ddc97';cx.beginPath();cx.moveTo(pad,Y(base));cx.lineTo(W-10,Y(base));cx.stroke();cx.fillStyle='#3ddc97';cx.fillText('baseline',W-62,Y(base)-6)}
+  cx.setLineDash([]);cx.lineWidth=2;
+  for(let i=1;i<hist.length;i++){cx.strokeStyle=hist[i].a?'#ff5d5d':'#4cc9f0';cx.beginPath();cx.moveTo(X(i-1),Y(hist[i-1].p));cx.lineTo(X(i),Y(hist[i].p));cx.stroke()}
+}
+$('#ctl').addEventListener('click',e=>{const m=e.target.dataset.m;if(!m)return;mode=m;
+  document.querySelectorAll('#ctl button').forEach(b=>b.classList.toggle('on',b===e.target))});
+new IntersectionObserver(e=>{running=e[0].isIntersecting}).observe($('#dash'));
+window.addEventListener('resize',draw);
+setInterval(()=>{if(running)step()},400);
+step();
+})();
+</script>
+</body>
+</html>

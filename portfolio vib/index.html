@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111411">
+  <meta name="author" content="Sohaib Chergui">
+  <meta name="description" content="Selected work by Sohaib Chergui: thoughtful digital products, web experiences, and software built around real ideas.">
+  <title>Sohaib Chergui - Developer & Product Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <a class="wordmark" href="#top" aria-label="Sohaib Chergui home"><span class="wordmark-icon">SC</span><span>SOHAIB CHERGUI</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects <span>08</span></a>
+      <a class="nav-contact" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section-wrap" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Hey, I'm - Developer - Product builder</p>
+        <h1 id="hero-title">Hey, I'm<br>Sohaib <em>Chergui</em><span class="period">.</span></h1>
+        <div class="hero-bottom">
+          <p>I build digital products across web, software, and systems, from first idea to finished details.</p>
+          <div class="hero-actions"><a class="primary-link" href="#projects">Explore projects</a><a class="secondary-link" href="#about">About me</a></div>
+        </div>
+      </div>
+      <div class="hero-index"><span>01 - INTRO</span><span>SCROLL TO EXPLORE</span></div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about-inner section-wrap">
+        <div class="about-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> About me</p>
+          <h2 id="about-title">Curious about the why.<br><em>Hands-on with the how.</em></h2>
+          <p>I'm Sohaib Chergui, a developer who enjoys carrying an idea from its first sketch to a working product. My projects move between web applications, software, and product design, with a focus on making useful things clear and approachable.</p>
+          <p>I learn by building: understanding the problem, shaping the experience, and working through the details that make it feel complete.</p>
+        </div>
+        <div class="skills" aria-labelledby="skills-title">
+          <div class="skills-heading"><span class="mono-label">TOOLS & TECHNOLOGIES</span><h3 id="skills-title">What I work with</h3></div>
+          <div class="skill-groups">
+            <div class="skill-group"><h4>Web</h4><div class="skill-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span></div></div>
+            <div class="skill-group"><h4>Backend & data</h4><div class="skill-tags"><span>Python</span><span>Flask</span><span>NestJS</span><span>PostgreSQL</span><span>Supabase</span></div></div>
+            <div class="skill-group"><h4>Systems & product</h4><div class="skill-tags"><span>Linux</span><span>Ubuntu</span><span>KDE Plasma</span><span>Product design</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="work section-wrap" id="projects" aria-labelledby="work-title">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="eyebrow-dot"></span> A few things I've made</p><h2 id="work-title">Projects<span class="period">.</span></h2></div>
+        <p class="section-note">Different problems, same instinct: make the useful feel thoughtful.</p>
+      </div>
+      <div class="work-toolbar">
+        <span class="mono-label">PROJECT INDEX <span id="visible-count">08</span></span>
+        <div class="work-controls">
+          <label class="project-search"><input id="project-search" type="search" placeholder="Find a project" aria-label="Search projects"></label>
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All work</button>
+            <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web</button>
+            <button class="filter-button" type="button" data-filter="software" aria-pressed="false">Software</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-grid" id="project-grid">
+        <article class="project-card project-card-wide" data-category="software web">
+          <a class="project-visual visual-chess" href="https://sohaib-chess.vercel.app" target="_blank" rel="noreferrer" aria-label="Open Sohaib's Chess live website">
+            <img class="live-preview" src="https://image.thum.io/get/width/1200/crop/700/noanimate/https://sohaib-chess.vercel.app/" alt="Live preview of Sohaib's Chess" loading="lazy">
+            <span class="live-badge"><i></i> LIVE PREVIEW</span>
+            <div class="visual-toolbar"><span>SOHAIB'S CHESS</span><span>READY TO PLAY <i></i></span></div>
+            <div class="chess-preview" aria-hidden="true"></div>
+            <div class="visual-caption">Think ahead. Play your move.</div>
+            <span class="visual-index">01</span>
+          </a>
+          <div class="project-info">
+            <div class="project-meta"><span>WEB APP - PYTHON</span><span>PERSONAL</span></div>
+            <h3>Sohaib's Chess</h3>
+            <p class="project-intro">A browser chess game built for a proper match, whether you're playing a friend or testing yourself against the computer.</p>
+            <div class="project-story">
+              <div><h4>The idea</h4><p>Make a complete chess experience feel approachable: start a game quickly, follow the moves, and keep the focus on the board.</p></div>
+              <div><h4>My role</h4><p>Designed and built the game interface and Flask app, and implemented the chess engine with position evaluation and computer-play modes.</p></div>
+            </div>
+            <div class="project-bottom"><div class="tag-list"><span>Flask</span><span>python-chess</span><span>Game AI</span></div><a class="text-link" href="https://sohaib-chess.vercel.app" target="_blank" rel="noreferrer">Play chess</a></div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="web">
+          <a class="project-visual visual-medicine" href="https://medfinder-sohaib.vercel.app" target="_blank" rel="noreferrer" aria-label="Open MedFinder live website">
+            <img class="live-preview" src="https://image.thum.io/get/width/1200/crop/700/noanimate/https://medfinder-sohaib.vercel.app/" alt="Live preview of MedFinder" loading="lazy">
+            <span class="live-badge"><i></i> LIVE PREVIEW</span>
+            <div class="medfinder-mark"><span>+</span></div>
+            <div class="medfinder-heading"><span>MEDFINDER / ALGIERS</span><b>Find it nearby.<br><i>Get there faster.</i></b></div>
+            <div class="medicine-search">Paracetamol</div>
+            <div class="medicine-result"><span class="pharmacy-pin">+</span><span><b>Pharmacies nearby</b><small>Check stock before you go</small></span><span class="result-lines">---<br>---</span></div>
+            <span class="visual-index">02</span>
+          </a>
+          <div class="project-info">
+            <div class="project-meta"><span>WEB PRODUCT</span><span>PRODUCT CONCEPT</span></div>
+            <h3>MedFinder</h3>
+            <p class="project-intro">A simple way to check local pharmacy availability before making the trip.</p>
+            <div class="project-story">
+              <div><h4>The idea</h4><p>Reduce the guesswork for families looking for everyday medicine, while helping independent pharmacies be easier to find.</p></div>
+              <div><h4>My role</h4><p>Created the product concept and responsive interface, including medicine search, nearby results, filters, map context, and a pharmacy registration flow.</p></div>
+            </div>
+            <div class="project-bottom"><div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="text-link" href="https://medfinder-sohaib.vercel.app" target="_blank" rel="noreferrer">Find medicine</a></div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="software web">
+          <a class="project-visual visual-aures" href="https://auresos.vercel.app" target="_blank" rel="noreferrer" aria-label="Open AuresOS live website">
+            <img class="live-preview" src="https://image.thum.io/get/width/1200/crop/700/noanimate/https://auresos.vercel.app/" alt="Live preview of AuresOS" loading="lazy">
+            <span class="live-badge"><i></i> LIVE PREVIEW</span>
+            <div class="aures-top"><span>AURESOS</span><span>NUMIDIA - 1.0</span></div>
+            <div class="aures-brand"><img src="../aures%20os/auresos/assets/logo-light.svg" alt=""><span>Built for<br><i>builders.</i></span></div>
+            <div class="desktop-dock"><span></span><span></span><span></span><span></span><span></span></div>
+            <span class="visual-index">03</span>
+          </a>
+          <div class="project-info">
+            <div class="project-meta"><span>LINUX - PRODUCT</span><span>DISTRIBUTION</span></div>
+            <h3>AuresOS</h3>
+            <p class="project-intro">Ubuntu-based KDE Linux distro.</p>
+            <div class="project-story">
+              <div><h4>The idea</h4><p>Bring a useful starter toolkit and a distinct desktop identity together, so people can spend less time setting up and more time learning and building.</p></div>
+              <div><h4>My role</h4><p>Rolling the perfect distro for these specific needs and building it with the perfect kernel, desktop environment, and preloaded packages in a simple, easy to install manner.</p></div>
+            </div>
+            <div class="project-bottom"><div class="tag-list"><span>Ubuntu</span><span>KDE Plasma</span><span>Product design</span></div><a class="text-link" href="https://auresos.vercel.app" target="_blank" rel="noreferrer">Explore AuresOS</a></div>
+          </div>
+        </article>
+
+        <article class="project-card project-card-wide" data-category="web software">
+          <a class="project-visual visual-travel" href="https://sohaib-agency.vercel.app" target="_blank" rel="noreferrer" aria-label="Visit Sohaib Chergui Voyages">
+            <img class="live-preview" src="https://image.thum.io/get/width/1200/crop/700/noanimate/https://sohaib-agency.vercel.app/" alt="Live preview of Sohaib Chergui Voyages" loading="lazy">
+            <span class="live-badge"><i></i> LIVE PREVIEW</span>
+            <div class="travel-nav"><span>SC <b>SOHAIB CHERGUI</b></span><span>VOYAGES</span></div>
+            <div class="travel-copy"><span>DES VOYAGES QUI ONT DU SENS</span><b>Le monde,<br><i>a votre rythme.</i></b><span class="travel-button">DECOUVRIR NOS DEPARTS</span></div>
+            <div class="travel-sun"></div><div class="travel-land travel-land-back"></div><div class="travel-land travel-land-front"></div>
+            <span class="visual-index">04</span>
+          </a>
+          <div class="project-info">
+            <div class="project-meta"><span>TRAVEL PLATFORM - FULL STACK</span><span>PUBLIC PLATFORM</span></div>
+            <h3>Sohaib Chergui Voyages</h3>
+            <p class="project-intro">A travel agency platform connecting a public trip experience with the tools behind running the agency.</p>
+            <div class="project-story">
+              <div><h4>The idea</h4><p>Make it easier to discover curated departures, save itineraries, and send a trip enquiry, while giving the agency a secure way to manage its offers.</p></div>
+              <div><h4>My role</h4><p>Built the customer-facing Next.js experience and contributed the connected platform flows for trip enquiries, saved agendas, analytics, and private agency management.</p></div>
+            </div>
+            <div class="project-bottom"><div class="tag-list"><span>Next.js</span><span>NestJS</span><span>Supabase</span></div><a class="text-link" href="https://sohaib-agency.vercel.app" target="_blank" rel="noreferrer">Visit live site</a></div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="web software">
+          <a class="project-visual visual-password" href="/password-checker/" aria-label="Open Password Checker live demo">
+            <span class="live-badge"><i></i> INTERACTIVE DEMO</span>
+            <span class="visual-index">05</span>
+            <div class="password-preview">
+              <div class="password-preview-top"><span>SECURITY CHECK</span><span>LOCAL ONLY</span></div>
+              <div class="password-preview-field"><span>Enter a password</span><span aria-hidden="true">◉</span></div>
+              <div class="password-preview-label"><strong>Very strong</strong><span>Strength</span></div>
+              <div class="password-preview-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <div class="password-preview-rules"><span>✓ Length</span><span>✓ Numbers</span><span>✓ Symbols</span></div>
+            </div>
+            <span class="password-preview-caption">Private by design. Strong by choice.</span>
+          </a>
+          <div class="project-info">
+            <div class="project-meta"><span>WEB TOOL - SECURITY</span><span>PERSONAL</span></div>
+            <h3>Password Checker</h3>
+            <p class="project-intro">A privacy-first password checker with instant strength feedback and a built-in secure password generator.</p>
+            <div class="project-story">
+              <div><h4>The idea</h4><p>Help people understand password strength and improve it without sending what they type to a server.</p></div>
+              <div><h4>My role</h4><p>Built the responsive checker, clear improvement tips, strength meter, password generator, and interactive code examples.</p></div>
+            </div>
+            <div class="project-bottom"><div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="text-link" href="/password-checker/">Try the checker</a></div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="software web">
+          <a class="project-visual visual-shell" href="/mini-shell/" aria-label="Try the Mini Shell interactive browser demo">
+            <span class="live-badge"><i></i> INTERACTIVE DEMO</span>
+            <span class="visual-index">06</span>
+            <div class="shell-preview">
+              <div class="shell-preview-bar"><span></span><span></span><span></span><b>minishell — simulated</b></div>
+              <div class="shell-preview-output">
+                <p class="shell-preview-muted">Unix-like Mini Shell — type help to begin.</p>
+                <p><span>minishell:~$</span> help</p>
+                <p class="shell-preview-muted">Built-ins: cd, exit, help</p>
+                <p><span>minishell:~$</span> ls</p>
+                <p class="shell-preview-files">Makefile&nbsp;&nbsp; README.md&nbsp;&nbsp; src</p>
+                <p><span>minishell:~$</span> <i></i></p>
+              </div>
+            </div>
+            <span class="shell-preview-caption">A tiny shell. A closer look at processes.</span>
+          </a>
+          <div class="project-info">
+            <div class="project-meta"><span>SYSTEMS TOOL - C</span><span>PERSONAL</span></div>
+            <h3>Mini Shell</h3>
+            <p class="project-intro">An interactive shell project that explores command parsing, built-ins, and how a shell starts programs.</p>
+            <div class="project-story">
+              <div><h4>The idea</h4><p>Make the command loop and process lifecycle easier to understand by building a small shell from the ground up.</p></div>
+              <div><h4>My role</h4><p>Built the C shell and an interactive browser simulation with sample commands, directory navigation, and process-call traces.</p></div>
+            </div>
+            <div class="project-bottom"><div class="tag-list"><span>C</span><span>Command line</span><span>Processes</span></div><a class="text-link" href="/mini-shell/">Try the shell</a></div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="software web">
+          <a class="project-visual visual-integrity" href="/file-integrity/" aria-label="Try the File Integrity Checker browser demo">
+            <span class="live-badge"><i></i> PRIVATE BROWSER DEMO</span>
+            <span class="visual-index">07</span>
+            <div class="integrity-preview">
+              <div class="integrity-preview-top"><span>INTEGRITY SCAN</span><span>SHA-256</span></div>
+              <div class="integrity-file"><span class="integrity-file-icon">✓</span><span><b>project.config</b><small>Hash verified</small></span><i>INTACT</i></div>
+              <div class="integrity-file"><span class="integrity-file-icon">✓</span><span><b>src/main.js</b><small>Hash verified</small></span><i>INTACT</i></div>
+              <div class="integrity-meter"><span></span></div>
+              <div class="integrity-summary"><b>2 files checked</b><span>Nothing changed</span></div>
+            </div>
+            <span class="integrity-caption">Verify changes. Keep files on your device.</span>
+          </a>
+          <div class="project-info">
+            <div class="project-meta"><span>WEB TOOL - SECURITY</span><span>PERSONAL</span></div>
+            <h3>File Integrity Checker</h3>
+            <p class="project-intro">Compare SHA-256 file fingerprints to a saved baseline and spot files that were changed, added, or removed.</p>
+            <div class="project-story">
+              <div><h4>The idea</h4><p>Make file changes visible with a straightforward integrity check that keeps the selected files on the user's device.</p></div>
+              <div><h4>My role</h4><p>Built the checker experience with browser-based hashing, baseline comparison, and local-only baseline storage.</p></div>
+            </div>
+            <div class="project-bottom"><div class="tag-list"><span>SHA-256</span><span>Web Crypto</span><span>JavaScript</span></div><a class="text-link" href="/file-integrity/">Try the checker</a></div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="software web">
+          <a class="project-visual visual-ddos" href="/ddos-detector/" aria-label="Open the Dual-Layer DDoS Detector demo">
+            <span class="live-badge"><i></i> INTERACTIVE DEMO</span>
+            <span class="visual-index">08</span>
+            <div class="ddos-preview" aria-hidden="true">
+              <div class="ddos-preview-top"><span>NETWORK TRAFFIC</span><span class="ddos-status">NORMAL</span></div>
+              <div class="ddos-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="ddos-preview-stats"><span>TRAFFIC RATE <b>1540 pps</b></span><span>SOURCES <b>533</b></span></div>
+            </div>
+            <span class="ddos-caption">Detect the spike. Understand the traffic.</span>
+          </a>
+          <div class="project-info">
+            <div class="project-meta"><span>NETWORK SECURITY - PYTHON</span><span>PERSONAL</span></div>
+            <h3>Dual-Layer DDoS Detector</h3>
+            <p class="project-intro">A defensive traffic monitor that flags suspicious per-source and aggregate traffic spikes.</p>
+            <div class="project-story">
+              <div><h4>The idea</h4><p>Make high-volume and distributed traffic patterns easier to spot using sliding-window analysis and a learned baseline.</p></div>
+              <div><h4>My role</h4><p>Built the Python detector, alert dashboard, PCAP replay, and a browser-based simulator using synthetic traffic.</p></div>
+            </div>
+            <div class="project-bottom"><div class="tag-list"><span>Python</span><span>Scapy</span><span>JavaScript</span></div><a class="text-link" href="/ddos-detector/">Explore demo</a></div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-state" id="empty-state" hidden>No projects in this category yet.</p>
+    </section>
+
+    <section class="project-directory section-wrap" id="directory" aria-labelledby="directory-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Quick access</p>
+          <h2 id="directory-title">Open the live project archive<span class="period">.</span></h2>
+        </div>
+        <p class="section-note">Jump directly into the live builds and public demos behind my work.</p>
+      </div>
+
+      <div class="directory-grid">
+        <a class="directory-item" href="https://sohaib-chess.vercel.app" target="_blank" rel="noreferrer">
+          <span class="directory-index">01</span>
+          <div>
+            <strong>Sohaib's Chess</strong>
+            <small>Browser chess app - Python / Flask</small>
+          </div>
+          <span class="directory-link">Open live</span>
+        </a>
+
+        <a class="directory-item" href="https://medfinder-sohaib.vercel.app" target="_blank" rel="noreferrer">
+          <span class="directory-index">02</span>
+          <div>
+            <strong>MedFinder</strong>
+            <small>Medicine discovery product - HTML / CSS / JS</small>
+          </div>
+          <span class="directory-link">Open live</span>
+        </a>
+
+        <a class="directory-item" href="https://auresos.vercel.app" target="_blank" rel="noreferrer">
+          <span class="directory-index">03</span>
+          <div>
+            <strong>AuresOS</strong>
+            <small>Ubuntu-based KDE Linux distribution</small>
+          </div>
+          <span class="directory-link">Open live</span>
+        </a>
+
+        <a class="directory-item" href="https://sohaib-agency.vercel.app" target="_blank" rel="noreferrer">
+          <span class="directory-index">04</span>
+          <div>
+            <strong>Voyages Agency</strong>
+            <small>Travel platform - Next.js / NestJS / Supabase</small>
+          </div>
+          <span class="directory-link">Open live</span>
+        </a>
+
+        <a class="directory-item" href="/password-checker/">
+          <span class="directory-index">05</span>
+          <div>
+            <strong>Password Checker</strong>
+            <small>Private password evaluation - HTML / CSS / JavaScript</small>
+          </div>
+          <span class="directory-link">Try it</span>
+        </a>
+
+        <a class="directory-item" href="/mini-shell/">
+          <span class="directory-index">06</span>
+          <div>
+            <strong>Mini Shell</strong>
+            <small>Interactive C shell simulation - commands and processes</small>
+          </div>
+          <span class="directory-link">Try it</span>
+        </a>
+
+        <a class="directory-item" href="/file-integrity/">
+          <span class="directory-index">07</span>
+          <div>
+            <strong>File Integrity Checker</strong>
+            <small>Browser-only SHA-256 file verification</small>
+          </div>
+          <span class="directory-link">Try it</span>
+        </a>
+
+        <a class="directory-item" href="/ddos-detector/">
+          <span class="directory-index">08</span>
+          <div>
+            <strong>Dual-Layer DDoS Detector</strong>
+            <small>Defensive network traffic monitor - Python</small>
+          </div>
+          <span class="directory-link">Explore demo</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="contact section-wrap" id="contact" aria-labelledby="contact-title">
+      <div class="contact-top"><span class="mono-label">04 - NEXT CHAPTER</span><span class="availability"><i></i> IDEAS INTO PRACTICE</span></div>
+      <h2 id="contact-title">Let's make<br>something useful<span class="period">.</span></h2>
+      <p>Have a thoughtful project in mind? I'd be glad to hear what you're working on.</p>
+      <a class="contact-link" href="mailto:?subject=Let%E2%80%99s%20build%20something">Start a conversation</a>
+    </section>
+  </main>
+
+  <footer class="site-footer section-wrap"><a class="wordmark" href="#top"><span class="wordmark-icon">SC</span><span>SOHAIB CHERGUI</span></a><span>Made with intent. (c) <span id="year">2026</span></span><a class="back-top" href="#top">Back to top</a></footer>
+</body>
+</html>

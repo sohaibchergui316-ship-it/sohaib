@@ -1,0 +1,5 @@
+[project]
+name = "app"
+version = "0.1.0"
+dependencies = [ "flask>=3.1, <4", "python-chess>=1.999", "gunicorn>=23, <24" ]
+requires-python = "~=3.14.0"

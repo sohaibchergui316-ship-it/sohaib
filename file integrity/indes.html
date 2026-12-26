@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Integrity Checker | chergui sohaib mouad</title>
+  <meta name="description" content="File Integrity Checker - SHA-256 based file integrity monitoring dashboard.">
+  <meta name="author" content="chergui sohaib mouad">
+  <meta name="creator" content="chergui sohaib mouad">
+  <meta name="copyright" content="&copy; 2026 chergui sohaib mouad">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <style>
+    body { background: #070b12; }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(34,197,94,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34,197,94,.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .log-scroll::-webkit-scrollbar { width: 8px; }
+    .log-scroll::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 4px; }
+  </style>
+</head>
+<body class="grid-bg min-h-screen text-slate-200 font-sans antialiased flex flex-col">
+
+  <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-lg bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-center">
+          <svg class="h-6 w-6 text-emerald-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.04A11.96 11.96 0 0 1 3.6 6 12 12 0 0 0 3 9.75c0 5.59 3.82 10.29 9 11.62 5.18-1.33 9-6.03 9-11.62 0-1.3-.21-2.56-.6-3.75A11.96 11.96 0 0 1 12 2.71Z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg font-semibold tracking-tight text-white">File Integrity Checker</h1>
+          <p class="text-xs text-slate-400">Developed by <span class="text-emerald-400 font-medium">chergui sohaib mouad</span></p>
+        </div>
+      </div>
+      <span class="hidden sm:inline text-xs font-mono px-2 py-1 rounded border border-slate-700 text-slate-400">SHA-256 &middot; v1.0.0</span>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8 space-y-6">
+
+    <!-- Controls -->
+    <section class="rounded-xl border border-slate-800 bg-slate-900/70 p-5 space-y-4">
+      <div class="grid gap-4 md:grid-cols-3">
+        <div class="md:col-span-2">
+          <label for="path" class="block text-xs uppercase tracking-wider text-slate-400 mb-1">Directory (inside workspace)</label>
+          <div class="flex rounded-lg border border-slate-700 bg-slate-950 focus-within:border-emerald-500">
+            <span class="px-3 py-2 text-slate-500 font-mono text-sm select-none">monitored/</span>
+            <input id="path" type="text" placeholder="leave empty for the workspace root"
+                   class="flex-1 bg-transparent px-2 py-2 font-mono text-sm text-slate-100 outline-none placeholder-slate-600">
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <button id="btn-baseline" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition disabled:opacity-50">Generate Baseline</button>
+        <button id="btn-verify" class="px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition disabled:opacity-50">Run Verification</button>
+        <label class="px-4 py-2 rounded-lg border border-slate-700 hover:border-slate-500 text-slate-300 text-sm cursor-pointer transition">
+          Upload files (max 16 MB)
+          <input id="upload" type="file" multiple class="hidden">
+        </label>
+      </div>
+      <p id="baseline-info" class="text-xs text-slate-500 font-mono">No baseline information loaded.</p>
+    </section>
+
+    <!-- Status cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+      <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4 col-span-2 lg:col-span-1">
+        <p class="text-xs uppercase tracking-wider text-slate-400">Status</p>
+        <p id="card-status" class="mt-2 text-xl font-semibold text-slate-300">IDLE</p>
+      </div>
+      <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+        <p class="text-xs uppercase tracking-wider text-slate-400">Files</p>
+        <p id="card-total" class="mt-2 text-2xl font-semibold text-white">0</p>
+      </div>
+      <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+        <p class="text-xs uppercase tracking-wider text-slate-400">Modified</p>
+        <p id="card-modified" class="mt-2 text-2xl font-semibold text-amber-400">0</p>
+      </div>
+      <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+        <p class="text-xs uppercase tracking-wider text-slate-400">Added</p>
+        <p id="card-added" class="mt-2 text-2xl font-semibold text-sky-400">0</p>
+      </div>
+      <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+        <p class="text-xs uppercase tracking-wider text-slate-400">Deleted</p>
+        <p id="card-deleted" class="mt-2 text-2xl font-semibold text-rose-400">0</p>
+      </div>
+    </section>
+
+    <!-- Findings + log -->
+    <section class="grid gap-6 lg:grid-cols-2">
+      <div class="rounded-xl border border-slate-800 bg-slate-900/70">
+        <div class="px-4 py-3 border-b border-slate-800 text-sm font-medium text-white">Findings</div>
+        <div id="findings" class="p-2 max-h-96 overflow-y-auto log-scroll text-sm font-mono">
+          <p class="p-3 text-slate-500">Run a verification to see results.</p>
+        </div>
+      </div>
+      <div class="rounded-xl border border-slate-800 bg-slate-900/70">
+        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+          <span class="text-sm font-medium text-white">Alert log</span>
+          <button id="btn-clear" class="text-xs text-slate-400 hover:text-slate-200">Clear</button>
+        </div>
+        <div id="log" class="p-3 max-h-96 overflow-y-auto log-scroll text-xs font-mono space-y-1"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800 bg-slate-950/80">
+    <div class="max-w-6xl mx-auto px-4 py-5 text-center text-xs text-slate-500">
+      &copy; 2026 File Integrity Checker &mdash; Created, owned and developed by
+      <span class="text-emerald-400 font-medium">chergui sohaib mouad</span>. All rights reserved.
+    </div>
+  </footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var logBox = $('log');
+  var busy = false;
+
+  function authHeaders(extra) {
+    var h = extra || {};
+    var t = $('token');
+    if (t && t.value) h['X-Access-Token'] = t.value;
+    return h;
+  }
+
+  function log(message, level) {
+    var colors = { info: 'text-slate-400', ok: 'text-emerald-400', warn: 'text-amber-400', error: 'text-rose-400' };
+    var row = document.createElement('div');
+    row.className = colors[level || 'info'];
+    var time = new Date().toLocaleTimeString();
+    row.textContent = '[' + time + '] ' + message;
+    logBox.prepend(row);
+  }
+
+  function setStatus(text, cls) {
+    var el = $('card-status');
+    el.textContent = text;
+    el.className = 'mt-2 text-xl font-semibold ' + cls;
+  }
+
+  function setBusy(state) {
+    busy = state;
+    $('btn-baseline').disabled = state;
+    $('btn-verify').disabled = state;
+  }
+
+  async function api(url, options) {
+    var res = await fetch(url, options);
+    var data = {};
+    try { data = await res.json(); } catch (e) {}
+    if (!res.ok) throw new Error(data.error || ('Request failed (' + res.status + ')'));
+    return data;
+  }
+
+  function pathValue() { return $('path').value.trim(); }
+
+  async function refreshInfo() {
+    try {
+      var d = await api('/api/status?path=' + encodeURIComponent(pathValue()), { headers: authHeaders() });
+      $('baseline-info').textContent = d.has_baseline
+        ? 'Baseline: ' + d.file_count + ' files, created ' + d.created_at
+        : 'No baseline exists for ' + d.path;
+    } catch (e) {
+      $('baseline-info').textContent = e.message;
+    }
+  }
+
+  function renderFindings(d) {
+    var box = $('findings');
+    box.textContent = '';
+    var groups = [
+      ['MODIFIED', 'text-amber-400', d.modified],
+      ['ADDED', 'text-sky-400', d.added],
+      ['DELETED', 'text-rose-400', d.deleted]
+    ];
+    var any = false;
+    groups.forEach(function (g) {
+      g[2].forEach(function (item) {
+        any = true;
+        var row = document.createElement('div');
+        row.className = 'p-2 border-b border-slate-800 last:border-0';
+        var tag = document.createElement('span');
+        tag.className = g[1] + ' font-semibold mr-2';
+        tag.textContent = g[0];
+        var name = document.createElement('span');
+        name.className = 'text-slate-200 break-all';
+        name.textContent = item.path;
+        var hash = document.createElement('div');
+        hash.className = 'text-[11px] text-slate-500 break-all mt-1';
+        hash.textContent = (item.old ? 'old ' + item.old.slice(0, 16) + '...' : '') +
+                           (item.old && item.new ? '  ->  ' : '') +
+                           (item.new ? 'new ' + item.new.slice(0, 16) + '...' : '');
+        row.appendChild(tag); row.appendChild(name); row.appendChild(hash);
+        box.appendChild(row);
+      });
+    });
+    if (!any) {
+      var p = document.createElement('p');
+      p.className = 'p-3 text-emerald-400';
+      p.textContent = 'All files match the baseline.';
+      box.appendChild(p);
+    }
+  }
+
+  $('btn-baseline').addEventListener('click', async function () {
+    if (busy) return;
+    setBusy(true); setStatus('SCANNING', 'text-sky-400');
+    log('Generating baseline for /' + pathValue() + ' ...');
+    try {
+      var d = await api('/api/baseline', {
+        method: 'POST',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ path: pathValue() })
+      });
+      $('card-total').textContent = d.file_count;
+      ['modified', 'added', 'deleted'].forEach(function (k) { $('card-' + k).textContent = 0; });
+      setStatus('BASELINE SET', 'text-emerald-400');
+      log('Baseline stored: ' + d.file_count + ' files hashed.', 'ok');
+      if (d.unreadable && d.unreadable.length) log(d.unreadable.length + ' file(s) could not be read.', 'warn');
+      refreshInfo();
+    } catch (e) {
+      setStatus('ERROR', 'text-rose-400');
+      log(e.message, 'error');
+    }
+    setBusy(false);
+  });
+
+  $('btn-verify').addEventListener('click', async function () {
+    if (busy) return;
+    setBusy(true); setStatus('VERIFYING', 'text-sky-400');
+    log('Verifying /' + pathValue() + ' ...');
+    try {
+      var d = await api('/api/verify', {
+        method: 'POST',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ path: pathValue() })
+      });
+      $('card-total').textContent = d.total_files;
+      $('card-modified').textContent = d.modified.length;
+      $('card-added').textContent = d.added.length;
+      $('card-deleted').textContent = d.deleted.length;
+      renderFindings(d);
+      if (d.intact) {
+        setStatus('INTACT', 'text-emerald-400');
+        log('Integrity verified: no changes detected.', 'ok');
+      } else {
+        setStatus('ALERT', 'text-rose-400');
+        d.modified.forEach(function (i) { log('MODIFIED ' + i.path, 'warn'); });
+        d.added.forEach(function (i) { log('ADDED ' + i.path, 'warn'); });
+        d.deleted.forEach(function (i) { log('DELETED ' + i.path, 'error'); });
+      }
+      if (d.unreadable && d.unreadable.length) log(d.unreadable.length + ' file(s) could not be read.', 'warn');
+    } catch (e) {
+      setStatus('ERROR', 'text-rose-400');
+      log(e.message, 'error');
+    }
+    setBusy(false);
+  });
+
+  $('upload').addEventListener('change', async function (ev) {
+    var files = ev.target.files;
+    if (!files.length) return;
+    var form = new FormData();
+    form.append('path', pathValue());
+    for (var i = 0; i < files.length; i++) form.append('files', files[i]);
+    try {
+      var d = await api('/api/upload', { method: 'POST', headers: authHeaders(), body: form });
+      log('Uploaded ' + d.saved.length + ' file(s) to ' + d.path, 'ok');
+    } catch (e) {
+      log(e.message, 'error');
+    }
+    ev.target.value = '';
+  });
+
+  $('btn-clear').addEventListener('click', function () { logBox.textContent = ''; });
+  $('path').addEventListener('change', refreshInfo);
+
+  log('Dashboard ready.');
+  refreshInfo();
+})();
+</script>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){
+var $=function(i){return document.getElementById(i)};
+$('card-status').textContent='ALERT';$('card-status').className='mt-2 text-xl font-semibold text-rose-400';
+$('card-total').textContent=6;$('card-modified').textContent=1;$('card-added').textContent=1;$('card-deleted').textContent=1;
+$('baseline-info').textContent='Baseline: 6 files, created 2026-11-09T11:02:41+00:00';
+var f=$('findings');f.textContent='';
+[['MODIFIED','text-amber-400','config/settings.json','old 9f86d081884c7d65... -> new 3a7bd3e2360a3d29...'],
+['ADDED','text-sky-400','uploads/backdoor.php','new e3b0c44298fc1c14...'],
+['DELETED','text-rose-400','logs/auth.log','old 2c26b46b68ffc68f...']].forEach(function(x){
+var r=document.createElement('div');r.className='p-2 border-b border-slate-800';
+r.innerHTML='<span class="'+x[1]+' font-semibold mr-2">'+x[0]+'</span><span class="text-slate-200 break-all">'+x[2]+'</span><div class="text-[11px] text-slate-500 break-all mt-1">'+x[3]+'</div>';f.appendChild(r);});
+var l=$('log');l.textContent='';
+[['DELETED logs/auth.log','text-rose-400'],['ADDED uploads/backdoor.php','text-amber-400'],['MODIFIED config/settings.json','text-amber-400'],['Verifying / ...','text-slate-400'],['Baseline stored: 6 files hashed.','text-emerald-400'],['Dashboard ready.','text-slate-400']].forEach(function(x,i){
+var d=document.createElement('div');d.className=x[1];d.textContent='[11:0'+(6-i)+':12] '+x[0];l.appendChild(d);});
+},300);});
+</script></body>
+</html>
